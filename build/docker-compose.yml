@@ -19,7 +19,7 @@ services:
       context: github.com/jupyter/docker-stacks.git#main:images/docker-stacks-foundation
       dockerfile: Dockerfile
       args:
-        PYTHON_VERSION: "3.10"
+        PYTHON_VERSION: "3.12"
     image: daskdev/docker-stacks-foundation:lab
 
   worker:
@@ -27,7 +27,7 @@ services:
       context: ../base
       dockerfile: Dockerfile
       args:
-        python: "3.10"
+        python: "3.12"
         release: "2026.11.0"
     image: ghcr.io/dask/dask:latest
     hostname: dask-worker
@@ -39,7 +39,7 @@ services:
       dockerfile: Dockerfile
       args:
         base: daskdev
-        python: "3.10"
+        python: "3.12"
         release: "2026.11.0"
     depends_on:
       - docker-stacks-foundation

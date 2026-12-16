@@ -14,12 +14,12 @@ jobs:
 
     env:
       release: "2026.11.0"
-      defaultpython: "3.10"
+      defaultpython: "3.12"
 
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        python: ["3.11", "3.12", "3.13", "3.14"]
         image:
           - tag: "daskdev/dask"
             context: "./base"

@@ -1,7 +1,7 @@
-ARG BASE_CONTAINER=condaforge/miniforge3:25.11.0-0
+ARG BASE_CONTAINER=condaforge/miniforge3:26.9.4-2
 FROM $BASE_CONTAINER
 
-ARG python="3.10"
+ARG python="3.12"
 ARG release
 
 SHELL ["/bin/bash", "-c"]
@@ -11,15 +11,14 @@ ENV PYTHON_VERSION=${python}
 ENV DASK_VERSION=${release}
 
 RUN export G_SLICE=always-malloc \
-    && mamba install -y \
-    "mamba>=0.27.0" \
+    && conda install -y \
+    "conda>=26.9.4" \
     python=${PYTHON_VERSION} \
     nomkl \
     cmake \
     dask=${DASK_VERSION} \
     cachey \
     streamz \
-    && mamba clean -tipy \
     && find /opt/conda/ -type f,l -name '*.a' -delete \
     && find /opt/conda/ -type f,l -name '*.pyc' -delete \
     && find /opt/conda/ -type f,l -name '*.js.map' -delete \
