@@ -33,6 +33,14 @@ jobs:
           replace: ${{ steps.latest_version.outputs.version }}
           regex: false
 
+      - name: Update README badges
+        uses: jacobtomlinson/gha-find-replace@2.0.0
+        with:
+          include: "README.md"
+          find: '(img\.shields\.io/badge/(?:ghcr\.io%2Fdask%2Fdask|daskdev%2Fdask)(?:--notebook)?-)[0-9]+\.[0-9]+\.[0-9]+'
+          replace: '${1}${{ steps.latest_version.outputs.version }}'
+          regex: true
+
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v3
         with:
@@ -46,4 +54,4 @@ jobs:
           body: |
             A new Dask version has been detected.
 
-            Updated `Dockerfile`s to use `${{ steps.latest_version.outputs.version }}`.
+            Updated `Dockerfile`s and `README.md` badges to use `${{ steps.latest_version.outputs.version }}`.
